@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Anggota NWHI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Mengatur font default Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Latar belakang gradasi neon merah muda/pink */
+            background: linear-gradient(135deg, #FF007F 0%, #FF33A3 50%, #FF66B2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem; /* Padding responsif */
+        }
+        /* Custom class untuk gradasi pada elemen */
+        .neon-gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            /* Gradasi yang sama untuk teks dan border */
+            background-image: linear-gradient(90deg, #FF007F, #FF66B2);
+        }
+        /* Styling untuk focus ring yang keren */
+        .form-input-field:focus {
+            --tw-ring-color: #FF007F; /* Warna pink neon untuk focus ring */
+        }
+
+        /* Responsif untuk card */
+        .card {
+            max-width: 90%;
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Card Formulir Pendaftaran -->
+    <div class="card bg-white p-6 sm:p-8 rounded-xl shadow-2xl transition-all duration-300 transform hover:scale-[1.01] border-4 border-pink-300">
+
+        <!-- Logo dan Judul -->
+        <div class="text-center mb-6">
+            
+            <!-- Logo Container untuk penanganan fallback -->
+            <div id="logoContainer" class="w-24 h-24 mx-auto mb-4">
+                <!-- Mencoba memuat gambar dari URL yang diminta -->
+                <!-- URL: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdINLeEU_s0tuplLnyEHX5tBFvbjq-96S25A&s-258x300.png -->
+                <img id="nwhiLogo" 
+                     src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdINLeEU_s0tuplLnyEHX5tBFvbjq-96S25A&s" 
+                     alt="Logo NWHI" 
+                     class="w-full h-full object-cover rounded-lg shadow-lg border-2 border-pink-500"
+                     onerror="handleImageError(this, 'NWHI');">
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-2 neon-gradient-text">
+                Pendaftaran Anggota NWHI
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-gray-700">
+                “Daftar NWHI dan wujudkan impianmu hari ini!”
+            </p>
+        </div>
+
+        <!-- Formulir -->
+        <form id="registrationForm" onsubmit="handleSubmit(event)">
+            
+            <!-- Nama Lengkap -->
+            <div class="mb-4">
+                <label for="namaLengkap" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                <input type="text" id="namaLengkap" name="namaLengkap" required 
+                       placeholder="Masukkan Nama Lengkap Anda"
+                       class="form-input-field w-full p-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:ring-4 focus:ring-offset-2 transition duration-150">
+            </div>
+
+            <!-- Kelas (Input teks bebas) -->
+            <div class="mb-4">
+                <label for="kelas" class="block text-sm font-semibold text-gray-700 mb-1">Kelas</label>
+                <input type="text" id="kelas" name="kelas" required 
+                       placeholder="Masukkan Kelas Anda"
+                       class="form-input-field w-full p-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:ring-4 focus:ring-offset-2 transition duration-150">
+            </div>
+
+            <!-- No. Whatsapp -->
+            <div class="mb-4">
+                <label for="noWhatsapp" class="block text-sm font-semibold text-gray-700 mb-1">No. Whatsapp</label>
+                <input type="tel" id="noWhatsapp" name="noWhatsapp" required 
+                       placeholder="Contoh: 081234567890"
+                       class="form-input-field w-full p-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:ring-4 focus:ring-offset-2 transition duration-150">
+            </div>
+
+            <!-- Alasan Mendaftar NWHI -->
+            <div class="mb-6">
+                <label for="alasan" class="block text-sm font-semibold text-gray-700 mb-1">Tuliskan Alasan Mendaftar NWHI</label>
+                <textarea id="alasan" name="alasan" rows="4" required 
+                          placeholder="Berilah Alasan, Motivasi, dan Harapan Anda"
+                          class="form-input-field w-full p-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:ring-4 focus:ring-offset-2 transition duration-150"></textarea>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" 
+                    class="w-full p-3 font-bold text-white rounded-lg transition duration-200 transform hover:scale-[1.02] active:scale-[0.98] 
+                           bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 shadow-xl shadow-pink-300/50">
+                Kirim Formulir Pendaftaran
+            </button>
+        </form>
+
+        <!-- Pesan Sukses/Modal -->
+        <div id="successMessage" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+            <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full text-center transform scale-0 transition-transform duration-300" id="modalContent">
+                <svg class="w-16 h-16 mx-auto text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h3 class="text-2xl font-bold mb-2 text-gray-800">Pendaftaran Berhasil!</h3>
+                <p class="text-gray-600 mb-6">Terima kasih telah mendaftar. Kami akan segera menghubungi Anda melalui WhatsApp.</p>
+                <button onclick="closeModal()" class="py-2 px-6 font-semibold rounded-lg text-white bg-pink-500 hover:bg-pink-600 transition duration-150">Tutup</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz-AijRXqcOei4ZiiS7g4sn1hWpZajyISk7kDL_QxKUKicGff4_YeLZbfYw7g9MsPdG/exec"; // ganti URL dari deploy Web App
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+
+        // Buat JSON sesuai permintaan
+        const data = {
+            nama: formData.get('namaLengkap'),
+            kelas: formData.get('kelas'),
+            kontak: formData.get('noWhatsapp'),
+            alasan: formData.get('alasan')
+        };
+
+        try {
+            const response = await fetch(WEB_APP_URL, {
+                method: "POST",
+                contentType: "application/json",
+                body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            if (result.status === "success") {
+                alert("Pendaftaran berhasil dikirim!");
+            } else {
+                alert("Gagal mengirim data: " + result.message);
+            }
+
+            event.target.reset();
+
+        } catch (error) {
+            alert("Terjadi kesalahan saat mengirim data!");
+            console.error(error);
+        }
+    }
+</script>
+</body>
+</html>
